@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>メンバー紹介</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-200 p-8">
+    <h1 class="text-2xl font-bold mb-4">メンバー紹介</h1>
+    <div id="memberList" class="grid gap-4"></div>
+    
+    <script>
+        const members = [
+            {name:"羽生善治", role:"プロ棋士", comment:"永世七冠"},
+            {name:"藤井聡太", role:"プロ棋士", comment:"現役最強"},
+            {name:"西山朋佳", role:"現女流棋士", comment:"女性初のプロ棋士編入合格"},
+            {name:"砂原奏", role:"女流棋士", comment:"慶應が誇る女流棋士"},
+            {name:"嶋村拓夢", role:"大学生", comment:"慶應最強現役学生名人"},
+        ];
+
+        const memberList = document.getElementById("memberList")
+
+        members.forEach((members) => {
+            const card = document.createElement("div")
+            card.className = "bg-white rounded-lg shadow p-4"
+
+            card.innerHTML = `
+                <h2 class="text-lg font-bold">${members.name}</h2>
+                <p class="text-blue-600 text-sm">${members.role}</p>
+                <p class="text-gray-600 mt-2">${members.comment}</p>
+            `;
+
+            memberList.appendChild(card)
+        });
+
+    </script>
+</body>
+</html>
