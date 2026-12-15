@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>チームメンバー一覧 | Week08</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-12 px-4">
+
+  <div class="max-w-5xl mx-auto">
+    <!-- ヘッダー -->
+    <header class="text-center mb-10">
+      <h1 class="text-3xl font-bold text-slate-900 tracking-tight">開発チームメンバー一覧</h1>
+      <p class="text-slate-600 mt-2">それぞれの専門性を活かしてプロダクト開発を進めています。</p>
+    </header>
+
+    <!-- JSでカードを動的に追加するコンテナ -->
+    <main id="member-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- ここにJavaScriptでカードが挿入されます -->
+    </main>
+  </div>
+
+  <script>
+    // 5人分のメンバーデータ（開発工程・役割順：PM → デザイナー → フロントエンド → バックエンド → QA）
+    const members = [
+      {
+        name: "佐藤 健太",
+        role: "プロジェクトマネージャー (PM)",
+        comment: "チーム全体のスケジュール管理と仕様の交通整理を担当しています。円滑なコミュニケーションを心がけています！"
+      },
+      {
+        name: "鈴木 美咲",
+        role: "UI/UXデザイナー",
+        comment: "ユーザーが迷わず直感的に使える画面設計を目指しています。余白と配色のバランスにこだわります。"
+      },
+      {
+        name: "高橋 翔太",
+        role: "フロントエンドエンジニア",
+        comment: "Tailwind CSSとJavaScriptを使ったレスポンシブな画面実装が得意です。動きのあるUIを作るのが好きです。"
+      },
+      {
+        name: "田中 陽菜",
+        role: "バックエンドエンジニア",
+        comment: "API設計やデータベース構築など、サービスの裏側を支えています。堅牢で高速なシステム作りが目標です。"
+      },
+      {
+        name: "伊藤 大輝",
+        role: "QAエンジニア",
+        comment: "リリース前の品質チェックやテスト自動化を担当しています。小さなバグも見逃さず、安心できる体験を届けます。"
+      }
+    ];
+
+    // カードを挿入する親要素を取得
+    const memberList = document.getElementById("member-list");
+
+    // forEachでメンバー配列をループし、HTMLカードを生成・追加
+    members.forEach((member) => {
+      // カードの外枠要素を作成
+      const card = document.createElement("article");
+      card.className = "bg-white rounded-xl shadow-md p-6 border border-slate-200 flex flex-col justify-between transition hover:shadow-lg";
+
+      // カードの中身を組み立て（XSS対策のため textContent で安全にテキストを挿入）
+      const headerDiv = document.createElement("div");
+
+      const roleBadge = document.createElement("span");
+      roleBadge.className = "inline-block bg-indigo-50 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full mb-3";
+      roleBadge.textContent = member.role;
+
+      const nameHeading = document.createElement("h2");
+      nameHeading.className = "text-xl font-bold text-slate-900 mb-3";
+      nameHeading.textContent = member.name;
+
+      headerDiv.appendChild(roleBadge);
+      headerDiv.appendChild(nameHeading);
+
+      const commentPara = document.createElement("p");
+      commentPara.className = "text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3";
+      commentPara.textContent = member.comment;
+
+      // カードに要素を追加して、親コンテナへ挿入
+      card.appendChild(headerDiv);
+      card.appendChild(commentPara);
+      memberList.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
